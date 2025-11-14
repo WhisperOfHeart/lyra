@@ -36,6 +36,8 @@ RUN echo "Installing Lyra dependencies. This may take a while..." && \
     wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh && \
     bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3 && \
     rm ~/miniconda3/miniconda.sh && \
+    ~/miniconda3/bin/conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main && \
+    ~/miniconda3/bin/conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r && \
     source ~/miniconda3/bin/activate && \
     conda env create --file /root/wook/lyra/lyra.yaml && \
     conda activate lyra && \
